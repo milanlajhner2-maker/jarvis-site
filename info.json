@@ -1,0 +1,141 @@
+{
+ "pc": {
+  "all": {
+   "name": "All in one",
+   "for": "One box for everything. Type or talk, and Jarvis decides by itself whether to answer, write code, use your computer, or make an image, a video or a 3D model.",
+   "good": "days when you do not want to think about modes. It picks the right tool and remembers the conversation."
+  },
+  "chat": {
+   "name": "Chat",
+   "for": "Talking with an AI that runs on your own PC: questions, emails, summaries, plans, translations.",
+   "good": "private answers. Your chats stay on your computer, and it works without sending your data to anyone."
+  },
+  "code": {
+   "name": "Code",
+   "for": "Programming help inside your own project folders: new features, bug fixes, explanations of code you did not write.",
+   "good": "reading a whole project before it changes anything, and testing what it wrote."
+  },
+  "computer": {
+   "name": "Computer use",
+   "for": "Tasks on your computer: open apps, find files, fill in forms, click through websites, change settings.",
+   "good": "boring multi-step jobs. You watch it work and can stop it at any moment."
+  },
+  "agent": {
+   "name": "Agent",
+   "for": "Work that takes many steps: research a topic, gather the results, write them up.",
+   "good": "keeping going by itself and checking its own work along the way."
+  },
+  "phone": {
+   "name": "Phone",
+   "for": "Linking your phone to your PC with one tap, end-to-end encrypted, no passwords to type.",
+   "good": "starting a task on the PC from the couch, and getting the result on your phone."
+  },
+  "blender": {
+   "name": "3D",
+   "for": "Turning words into 3D models. Name a thing, pick one of six real photos, and Jarvis sculpts it in 3D.",
+   "good": "real objects in full colour. Spin them, edit them (\"make it shinier\"), animate them, keep them."
+  },
+  "image": {
+   "name": "Image",
+   "for": "Making pictures from a description: products, places, people, ideas for a presentation.",
+   "good": "realistic photos that look like they were taken with a camera."
+  },
+  "video": {
+   "name": "Video",
+   "for": "Short video clips, with matching sound, made from a description or a picture.",
+   "good": "bringing a still picture to life in a few seconds."
+  },
+  "jdive": {
+   "name": "JDive",
+   "for": "The fast way to use your PC by voice. Press Start, say what you want, and Jarvis does it on your screen.",
+   "good": "opening apps, playing music, drawing, and circling or underlining things while you talk."
+  },
+  "effort": {
+   "name": "Effort",
+   "for": "How hard Jarvis thinks, from Low to Max. Ultracode is the last step.",
+   "good": "everything from a quick question on Low to a big job on Ultracode, which shows you a plan first and checks every step."
+  },
+  "model": {
+   "name": "Model",
+   "for": "Choosing which AI model answers you. All of them run on your own PC.",
+   "good": "people who care which model answers. Everyone else can leave it on Auto, and Jarvis picks one that fits the effort."
+  },
+  "settings": {
+   "name": "Settings",
+   "for": "Changing how Jarvis looks and behaves: styles, colours, background and effects.",
+   "good": "making Jarvis look your way. Three ready styles, each with a preview before you pick it."
+  },
+  "persona": {
+   "name": "Personalization",
+   "for": "Setting how Jarvis talks to you: its personality and how long the answers are.",
+   "good": "A short, professional tone at work and a witty one in the evening."
+  },
+  "search": {
+   "name": "Search",
+   "for": "Jumping to any mode, chat or action by typing a few letters.",
+   "good": "finding an old conversation in a second."
+  }
+ },
+ "phone": {
+  "search": {
+   "name": "Search",
+   "for": "Finding anything: on the web, in your chats, on your PC.",
+   "good": "short, sourced answers instead of ten blue links."
+  },
+  "chat": {
+   "name": "Chat",
+   "for": "The same Jarvis as on your PC, in your pocket. Type or talk.",
+   "good": "picking up on the phone what you started on the PC."
+  },
+  "code": {
+   "name": "Code",
+   "for": "Asking for code changes on your PC projects while you are away.",
+   "good": "checking and approving work from anywhere."
+  },
+  "voice": {
+   "name": "Voice",
+   "for": "A real spoken conversation with Jarvis, hands free.",
+   "good": "fast back-and-forth while you walk or drive."
+  },
+  "image": {
+   "name": "Image",
+   "for": "Making pictures from a sentence; your PC does the heavy work.",
+   "good": "getting full PC quality on a phone that could never make it alone."
+  },
+  "video": {
+   "name": "Video",
+   "for": "Short clips with sound, made on your PC, sent to your phone.",
+   "good": "starting a long render and getting a ping when it is done."
+  },
+  "3d": {
+   "name": "3D",
+   "for": "Building 3D models from your phone and spinning them with your finger.",
+   "good": "showing someone an idea in 3D in a few minutes."
+  },
+  "computer": {
+   "name": "Computer",
+   "for": "Telling your PC what to do while you are not at it.",
+   "good": "saying \"Open my project and run the tests\" from the bus."
+  },
+  "phone": {
+   "name": "Phone",
+   "for": "Jarvis using this phone for you: timers, alarms, music, apps.",
+   "good": "hands-free things. Long-press home and say \"Set a timer for 30 minutes.\""
+  },
+  "pc": {
+   "name": "PC",
+   "for": "The link to your computer, always on, encrypted end to end.",
+   "good": "connecting once and never typing a password again."
+  },
+  "settings": {
+   "name": "Settings",
+   "for": "The phone app's own switches: sound, vibration and notifications.",
+   "good": "setting it up once and forgetting about it."
+  },
+  "persona": {
+   "name": "Personalization",
+   "for": "Setting how Jarvis talks to you: its personality and how long the answers are.",
+   "good": "A short, professional tone at work and a witty one in the evening."
+  }
+ }
+}

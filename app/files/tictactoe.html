@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tic-tac-toe</title>
+<style>
+  * { box-sizing: border-box; margin: 0 } body { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 18px; background: radial-gradient(circle at 50% 35%, #141a2e, #05060b 70%); color: #eef2ff; font: 600 17px system-ui, sans-serif; overflow: hidden }
+  #b { display: grid; grid-template-columns: repeat(3, min(19vh, 26vw, 116px)); gap: 9px; position: relative }
+  #b button { aspect-ratio: 1; border: 0; border-radius: 16px; background: rgba(255,255,255,.055); cursor: pointer; transition: background .15s, transform .12s } #b button:hover:not(:disabled) { background: rgba(255,255,255,.12) } #b button:active { transform: scale(.95) }
+  svg { width: 100%; height: 100%; fill: none; stroke-width: 9; stroke-linecap: round; display: block } .x { stroke: #ff5c7a; filter: drop-shadow(0 0 9px #ff5c7a) } .o { stroke: #57b6ff; filter: drop-shadow(0 0 9px #57b6ff) }
+  .x path, .o circle { stroke-dasharray: 220; stroke-dashoffset: 220; animation: d .34s ease-out forwards } .x path + path { animation-delay: .14s } @keyframes d { to { stroke-dashoffset: 0 } }
+  #w { position: absolute; inset: 0; pointer-events: none } #w line { stroke: #fff; stroke-width: 5; stroke-dasharray: 400; stroke-dashoffset: 400; animation: d .5s .15s ease-out forwards; filter: drop-shadow(0 0 8px #fff) }
+  #r { border: 0; border-radius: 99px; padding: 10px 24px; font: inherit; font-size: 15px; cursor: pointer; background: #fff; color: #0a0d18 } #s { min-height: 1.4em }
+</style></head><body><div id="s">Your turn: you are X</div><div id="b"></div><button id="r">New game</button>
+<script>
+const W = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]], B = document.getElementById('b'), S = document.getElementById('s')
+let g, busy
+const win = (g) => W.find(([a, b, c]) => g[a] && g[a] === g[b] && g[a] === g[c]), full = (g) => g.every(Boolean)
+function best(g, me) {                                   // looks at every possible game
+  if (win(g)) return [me === 'O' ? -1 : 1]; if (full(g)) return [0]
+  let r = null
+  g.forEach((v, i) => { if (v) return; g[i] = me; const s = best(g, me === 'O' ? 'X' : 'O')[0]; g[i] = null; if (!r || (me === 'O' ? s > r[0] : s < r[0])) r = [s, i] })
+  return r
+}
+const put = (i, p) => { g[i] = p; B.children[i].disabled = true; B.children[i].setAttribute('aria-label', p); B.children[i].innerHTML = p === 'X' ? '<svg class="x" viewBox="0 0 100 100"><path d="M27 27 73 73"/><path d="M73 27 27 73"/></svg>' : '<svg class="o" viewBox="0 0 100 100"><circle cx="50" cy="50" r="26"/></svg>' }
+function over() {
+  const w = win(g); if (!w && !full(g)) return false
+  if (w) { const p = (i) => [(i % 3) * 33.3 + 16.7, Math.floor(i / 3) * 33.3 + 16.7], [a, b] = [p(w[0]), p(w[2])]; B.insertAdjacentHTML('beforeend', `<svg id="w" viewBox="0 0 100 100"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:2.4"/></svg>`) }
+  S.textContent = !w ? 'A draw. Good game!' : g[w[0]] === 'X' ? 'You win!' : 'The bot wins'; busy = true; return true
+}
+function play(i) { if (busy || g[i]) return; put(i, 'X'); if (over()) return; busy = true; S.textContent = 'The bot is thinking...'; setTimeout(() => { put(best(g, 'O')[1], 'O'); busy = false; if (!over()) S.textContent = 'Your turn' }, 420) }
+function start() { g = Array(9).fill(null); busy = false; S.textContent = 'Your turn: you are X'; B.innerHTML = ''; for (let i = 0; i < 9; i++) { const b = document.createElement('button'); b.setAttribute('aria-label', 'Empty'); b.onclick = () => play(i); B.append(b) } }
+document.getElementById('r').onclick = start; start()
+</script></body></html>

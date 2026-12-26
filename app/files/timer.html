@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Focus timer</title>
+<style>
+  * { box-sizing: border-box; margin: 0 } body { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 22px; background: #0b0d13; color: #f1f4fa; font: 600 15px system-ui, sans-serif }
+  .ring { position: relative; width: min(56vmin, 270px); aspect-ratio: 1 } svg { display: block; width: 100%; transform: rotate(-90deg) } circle { fill: none; stroke-width: 7; stroke: rgba(255,255,255,.08) } #p { stroke: #7c9cff; stroke-linecap: round; transition: stroke-dashoffset .3s linear, stroke .3s } .break #p { stroke: #59d39a }
+  #t { position: absolute; inset: 0; display: grid; place-content: center; font-size: min(14vmin, 62px); letter-spacing: -.04em; font-variant-numeric: tabular-nums } .row { display: flex; gap: 9px }
+  button { border: 0; border-radius: 99px; padding: 11px 20px; font: inherit; cursor: pointer; background: rgba(255,255,255,.09); color: inherit } button:hover { background: rgba(255,255,255,.17) } button.go { background: #fff; color: #0b0d13 } button.on { background: rgba(124,156,255,.28) }
+</style></head><body><div class="row"><button id="f" class="on">Focus 25</button><button id="k">Break 5</button></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="p" cx="60" cy="60" r="54"/></svg><div id="t">25:00</div></div>
+<div class="row"><button id="s" class="go">Start</button><button id="r">Reset</button><button id="x">+1 min</button></div>
+<script>
+const $ = (i) => document.getElementById(i), C = 2 * Math.PI * 54; let total = 1500, left = 1500, end = 0, iv = null, brk = false
+$('p').style.strokeDasharray = C
+function show() { const s = Math.max(0, Math.ceil(left)); $('t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); $('p').style.strokeDashoffset = C * (1 - Math.min(1, left / total)) }
+function stop() { clearInterval(iv); iv = null; $('s').textContent = 'Start' }
+function run() { end = Date.now() + left * 1000; $('s').textContent = 'Pause'; iv = setInterval(() => { left = (end - Date.now()) / 1000; if (left <= 0) { stop(); mode(!brk); run() } show() }, 200) }
+function mode(b) { brk = b; document.body.classList.toggle('break', b); $('f').classList.toggle('on', !b); $('k').classList.toggle('on', b); total = left = b ? 300 : 1500; show() }
+$('s').onclick = () => (iv ? stop() : run()); $('r').onclick = () => { stop(); left = total = brk ? 300 : 1500; show() }; $('x').onclick = () => { left += 60; total = Math.max(total, left); if (iv) end += 60000; show() }
+$('f').onclick = () => { stop(); mode(false) }; $('k').onclick = () => { stop(); mode(true) }; show()
+</script></body></html>
